@@ -65,8 +65,9 @@ return (new Config())
                         'sylius.behat.context.ui.shop.currency',
 
                         'sylius.behat.context.ui.admin.message_form',
+                        'threebrs_sylius.behat.context.ui.shop.account_message',
                         'sylius.behat.context.ui.admin.notification',
                     )
-                    ->withFilter(new TagFilter('@message_form && @ui && @email')),
+                    ->withFilter(new TagFilter('@message_form && @ui')),
             ),
     );

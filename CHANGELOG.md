@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v2.2.2 (2026-12-10)
+- Show a contact form message in the account only to the customer who sent it
+- Respond with 404 in the account when the contact form message does not exist
+
 ## v2.2.1 (2026-10-22)
 - Load reCAPTCHA only when both `GOOGLE_RECAPTCHA_SITE_KEY` and `GOOGLE_RECAPTCHA_SECRET` are set
 - *BC break: `GOOGLE_RECAPTCHA_SECRET=null` no longer disables reCAPTCHA verification, leave both keys empty instead*

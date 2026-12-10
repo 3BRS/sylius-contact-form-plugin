@@ -13,12 +13,13 @@ use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use ThreeBRS\SyliusContactFormPlugin\Controller\Partials\GetFlashBagTrait;
-use ThreeBRS\SyliusContactFormPlugin\Entity\ContactFormMessage;
 use ThreeBRS\SyliusContactFormPlugin\Entity\ContactFormMessageAnswer;
+use ThreeBRS\SyliusContactFormPlugin\Entity\ContactFormMessageInterface;
 use ThreeBRS\SyliusContactFormPlugin\Form\Type\ContactFormMessageAnswerType;
 use ThreeBRS\SyliusContactFormPlugin\Repository\ContactFormMessageAnswerRepository;
 use ThreeBRS\SyliusContactFormPlugin\Repository\ContactFormMessageRepository;
@@ -43,9 +44,11 @@ class ContactFormAccountController
         $customer = $shopUser->getCustomer();
         assert($customer instanceof CustomerInterface);
         $contactFormMessage = $this->contactFormMessageRepository->find($id);
-        assert($contactFormMessage instanceof ContactFormMessage);
+        if (!$contactFormMessage instanceof ContactFormMessageInterface) {
+            throw new NotFoundHttpException();
+        }
 
-        if ($contactFormMessage->getCustomer() !== null && $customer->getId() !== $contactFormMessage->getCustomer()->getId()) {
+        if ($contactFormMessage->getCustomer()?->getId() !== $customer->getId()) {
             return new RedirectResponse($this->router->generate('threebrs_sylius_contact_form_shop_account_message_index'));
         }
 

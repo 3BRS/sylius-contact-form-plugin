@@ -84,6 +84,17 @@ jobs:
                     steps:
                         -   run: composer require --dev "behat/behat:^3.34" --no-interaction --no-update --no-scripts
                         -   run: cd tests/Application && npm pkg set "devDependencies.@symfony/webpack-encore=^5.0.1"
+                        # API Platform 4.4 does not work with the lowest api-platform/doctrine-orm
+                        -   run: composer require --dev "api-platform/doctrine-orm:^4.3" --no-interaction --no-update --no-scripts
+            # Composer refuses every Sylius 2.1 release over its security advisories
+            -   when:
+                    condition:
+                        matches:
+                            pattern: "^2\\.1$"
+                            value: << parameters.sylius_version >>
+                    steps:
+                        -   run: composer require "sylius/sylius:~2.1.17" --no-interaction --no-update --no-scripts
+                        -   run: composer config --json policy.advisories.ignore '["sylius/sylius"]'
 
             -   run:
                     name: Wait for database
